@@ -69,7 +69,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opac
 main{margin-top:-9svh;padding:0 clamp(1.2rem,3.4vw,3rem) 2.5rem}
 .anch{display:block;height:0;scroll-margin-top:calc(4.6rem + var(--i)*2.6rem)}
 .sheet{position:sticky;top:calc(4.6rem + var(--i)*2.6rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2rem 3rem;min-height:48vh;align-content:start;margin:0 auto 2.8rem;max-width:1120px;padding:0 3rem 3rem;border-radius:18px;border:1px solid var(--edge);background:rgba(11,11,11,.9);-webkit-backdrop-filter:blur(24px) saturate(135%);backdrop-filter:blur(24px) saturate(135%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 -24px 70px rgba(0,0,0,.65);transform-origin:50% 0;transition:border-color .35s ease}
-.sheet.last{min-height:calc(100svh - 18.6rem);margin-bottom:0}
+.sheet.last{min-height:0;margin-bottom:0}
 @media (hover:hover){.sheet:hover{border-color:var(--gold-soft)}}
 .tab{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;height:2.6rem;margin:0 -3rem;padding:0 3rem;border-radius:18px 18px 0 0;border-bottom:1px solid rgba(255,255,255,.07);font:400 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s,background .25s}
 .tab:hover,.tab:focus-visible{color:var(--text);background:rgba(255,255,255,.025)}
@@ -277,6 +277,7 @@ function nav(ps){
   }else if(scrollY>innerHeight*.45){
     k=0;sh.forEach(function(el,i){if(i>0&&ps[i-1]>.45)k=i});
   }
+  if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=sh.length-1;
   var id=k<0?'':(k<=1?'#proyek':k===2?'#tentang':'#kontak');
   links.forEach(function(a){
     var on=a.getAttribute('href')===id;
